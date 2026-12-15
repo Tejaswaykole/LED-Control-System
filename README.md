@@ -1,21 +1,29 @@
 # LED Control System
 
-A modular, dual-transport (Local Network + Cloud Anywhere Access) NeoPixel LED Control System built on ESP32 hardware, a dedicated client application, and a cloud relay backend.
+A local-first, dual-transport (Local LAN + ESP32 AP Fallback + Secure Cloud Anywhere Access) **ESP32-based LED Control System** driving a **92-pixel square perimeter** LED installation with **KY-037** music reactivity, **capacitive touch** mode switching, and separate **Mobile** and **Web** applications sharing a unified API contract.
 
-> **Current Status:** **Phase 1 — Project Foundation & Architecture** (Complete / Active Baseline)  
-> This repository is the single source of truth for the entire project across all 8 controlled phases.
+> **Current Status:** **Phase 1 — Project Foundation & Architecture** (Audit & Alignment Complete)  
+> This GitHub repository is the single source of truth for the entire project across all 8 controlled phases.
 
 ---
 
 ## Project Overview
 
-The LED Control System enables reliable, low-latency control of addressable NeoPixel LED strips (WS2812B / SK6812) both on the local Wi-Fi network and remotely from anywhere via the cloud.
+### Key Capabilities (Planned Across Phases 2–6)
+- **Six Lighting Modes (Phase 4):**
+  1. **RGB Effects**
+  2. **Decorative Indoor Light Shows**
+  3. **Ten Game-Inspired Animations**
+  4. **Twinkle Stars**
+  5. **Thirty Ambient Color Themes**
+  6. **KY-037 Music Reactive Mode** (supports both **automatic cycling** and **manual effect selection**)
+- **92-Pixel Square Perimeter & Calibration:** Spatial effects map to a 92-pixel square perimeter with user-calibratable corner/direction/offset alignment.
+- **Capacitive Touch Switching:** Physical touch input on the ESP32 switches modes offline and syncs state back to connected apps.
+- **Local-First, Offline & AP Fallback (Phase 5):** Direct LAN control without internet, plus automatic ESP32 Access-Point (SoftAP) fallback for offline control and Wi-Fi provisioning.
+- **Secure Remote Access from Anywhere (Phase 6):** Encrypted cloud relay for off-LAN control.
+- **Separate Mobile & Web Apps (Phase 2):** Distinct Mobile (on-the-go, LAN/AP onboarding) and Web (dashboard, perimeter calibration, full theme/animation browsing) experiences consuming shared API contracts (`docs/PROTOCOL.md`).
 
-### Core Architectural Principles
-- **Clean Architecture & Modularity:** Strict separation between UI (`app/`), embedded hardware & lighting engine (`firmware/`), cloud relay (`cloud/`), and shared protocol contracts (`shared/`).
-- **Transport Agnostic Control:** The client app and lighting engine communicate through a unified state/command schema (`docs/PROTOCOL.md`), allowing seamless switching between Local Network (Phase 5) and Cloud Backend (Phase 6).
-- **Security & Secret Separation:** Zero hardcoded credentials. All secrets and environment-specific values live in untracked `.env` / local config files modeled after `.env.example`.
-- **Controlled Phased Delivery:** Each phase has explicit entry/exit criteria and is verified before advancing.
+> **Hardware Note:** The ESP32 controller, 92-pixel square perimeter layout, KY-037 sound sensor, and capacitive touch input are confirmed. The exact LED chipset, operating voltage, color order, and GPIO pinout are **unverified** and will be confirmed on physical hardware in **Phase 3**.
 
 ---
 
@@ -28,12 +36,12 @@ The LED Control System enables reliable, low-latency control of addressable NeoP
 ├── .gitignore            # Strict exclusion of secrets, build artifacts, and caches
 ├── README.md             # Project overview and navigation
 ├── docs/                 # Foundational architecture, roadmap, protocol, security, and Git guides
-│   ├── ARCHITECTURE.md   # System topology, module boundaries, and data flows
+│   ├── ARCHITECTURE.md   # System topology, Mobile/Web split, hardware status, and security
 │   ├── CONTRIBUTING.md   # Git workflow, commit conventions, and review standards
-│   ├── PROTOCOL.md       # Unified state/command contract specification
-│   ├── ROADMAP.md        # 8-phase controlled development plan
-│   └── SECURITY.md       # Secret management, auth, and network security baseline
-├── app/                  # Client application (Phase 2)
+│   ├── PROTOCOL.md       # Unified state/command contract, 6 modes, and calibration schema
+│   ├── ROADMAP.md        # 8-phase controlled development plan & measurable exit criteria
+│   └── SECURITY.md       # Secret management, SoftAP/LAN/Cloud auth, and safety baseline
+├── app/                  # Mobile & Web client applications (Phase 2)
 ├── firmware/             # ESP32 hardware integration & 6-mode lighting engine (Phases 3–4)
 ├── cloud/                # Cloud backend & anywhere access (Phase 6)
 ├── shared/               # Shared schemas & protocol definitions
@@ -46,7 +54,7 @@ The LED Control System enables reliable, low-latency control of addressable NeoP
 
 | Phase | Name | Status |
 | :---: | :--- | :--- |
-| **1** | Project Foundation & Architecture | **In Progress / Baseline** |
+| **1** | Project Foundation & Architecture | **Complete (Audit Aligned)** |
 | **2** | UI/UX Design & Application Development | Pending |
 | **3** | ESP32 Firmware & Hardware Integration | Pending |
 | **4** | Lighting Engine & Six Lighting Modes | Pending |
@@ -55,7 +63,7 @@ The LED Control System enables reliable, low-latency control of addressable NeoP
 | **7** | Integration, Testing & Optimization | Pending |
 | **8** | Final Release & Documentation | Pending |
 
-See [docs/ROADMAP.md](docs/ROADMAP.md) for detailed deliverables and exit criteria for every phase.
+See [docs/ROADMAP.md](docs/ROADMAP.md) for detailed deliverables and measurable Phase 1 exit criteria.
 
 ---
 
@@ -66,10 +74,3 @@ See [docs/ROADMAP.md](docs/ROADMAP.md) for detailed deliverables and exit criter
 - **Protocol & State Contract:** [docs/PROTOCOL.md](docs/PROTOCOL.md)
 - **Security & Environment Separation:** [docs/SECURITY.md](docs/SECURITY.md)
 - **Contributing & Git Best Practices:** [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md)
-
----
-
-## Getting Started (Phase 1)
-
-1. Copy `.env.example` to `.env` for local development (never commit `.env`).
-2. Review [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/ROADMAP.md](docs/ROADMAP.md) before starting Phase 2.
