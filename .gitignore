@@ -1,0 +1,76 @@
+# ==============================================================================
+# LED Control System - Git Ignore Rules
+# ==============================================================================
+
+# --- Environment & Secrets (NEVER commit real credentials) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+secrets.h
+credentials.json
+service-account*.json
+
+# --- OS & Editor Files ---
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# --- Embedded / ESP32 / PlatformIO / Arduino / ESP-IDF ---
+.pio/
+.pioenvs/
+.piolibdeps/
+.pio/build/
+firmware/build/
+firmware/managed_components/
+sdkconfig
+sdkconfig.old
+*.bin
+*.elf
+*.map
+*.o
+*.d
+
+# --- Application (Web / Mobile / Desktop) ---
+node_modules/
+dist/
+out/
+.next/
+.nuxt/
+.expo/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+coverage/
+*.tsbuildinfo
+
+# --- Cloud Backend / Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Logs & Temporary Files ---
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+tmp/
+temp/
