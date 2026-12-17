@@ -8,7 +8,7 @@ export const LIGHTING_MODES: readonly LightingModeDefinition[] = [
     name: 'RGB Effects',
     shortLabel: 'RGB',
     description: 'Classic multi-color gradients, sweeps, and spectrum transitions.',
-    subEffectCount: 6,
+    subEffectCount: 8,
     supportsColor: true,
     supportsSpeed: true,
     perimeterAware: false
@@ -18,7 +18,7 @@ export const LIGHTING_MODES: readonly LightingModeDefinition[] = [
     name: 'Decorative Indoor Light Shows',
     shortLabel: 'Shows',
     description: 'Choreographed room-accent shows mapped across the 92-pixel perimeter.',
-    subEffectCount: 6,
+    subEffectCount: 10,
     supportsColor: true,
     supportsSpeed: true,
     perimeterAware: true
@@ -58,7 +58,7 @@ export const LIGHTING_MODES: readonly LightingModeDefinition[] = [
     name: 'KY-037 Music Reactive Mode',
     shortLabel: 'Music',
     description: 'Real-time audio reactivity with auto-cycling or manual effect selection.',
-    subEffectCount: 6,
+    subEffectCount: 4,
     supportsColor: true,
     supportsSpeed: false,
     perimeterAware: true
@@ -66,21 +66,27 @@ export const LIGHTING_MODES: readonly LightingModeDefinition[] = [
 ] as const;
 
 export const RGB_EFFECTS: readonly SubEffectItem[] = [
-  { id: 1, name: 'Prism Flow', previewColors: ['#ff3b6b', '#00d4ff'] },
-  { id: 2, name: 'Solid Aura', previewColors: ['#38bdf8', '#0ea5e9'] },
-  { id: 3, name: 'Dual Comet', previewColors: ['#f97316', '#ec4899'] },
-  { id: 4, name: 'Spectrum Pulse', previewColors: ['#22c55e', '#3b82f6'] },
-  { id: 5, name: 'Chromatic Wave', previewColors: ['#a855f7', '#06b6d4'] },
-  { id: 6, name: 'Neon Sweep', previewColors: ['#f43f5e', '#eab308'] }
+  { id: 1, name: 'Rainbow Cycle', previewColors: ['#ff3b6b', '#00d4ff'] },
+  { id: 2, name: 'Rainbow Wave', previewColors: ['#38bdf8', '#0ea5e9'] },
+  { id: 3, name: 'Color Gradient', previewColors: ['#f97316', '#ec4899'] },
+  { id: 4, name: 'Color Chase', previewColors: ['#22c55e', '#3b82f6'] },
+  { id: 5, name: 'Running Colors', previewColors: ['#a855f7', '#06b6d4'] },
+  { id: 6, name: 'Smooth Color Transition', previewColors: ['#f43f5e', '#eab308'] },
+  { id: 7, name: 'Flowing Wave', previewColors: ['#14b8a6', '#6366f1'] },
+  { id: 8, name: 'Multi-Color Animation', previewColors: ['#ec4899', '#f59e0b'] }
 ];
 
 export const INDOOR_SHOWS: readonly SubEffectItem[] = [
-  { id: 1, name: 'Corner Beacon', previewColors: ['#fb923c', '#facc15'] },
-  { id: 2, name: 'Architectural Wash', previewColors: ['#38bdf8', '#818cf8'] },
-  { id: 3, name: 'Lounge Curtain', previewColors: ['#c084fc', '#f472b6'] },
-  { id: 4, name: 'Fireplace Perimeter', previewColors: ['#ea580c', '#fbbf24'] },
-  { id: 5, name: 'Cinema Bias', previewColors: ['#64748b', '#94a3b8'] },
-  { id: 6, name: 'Gallery Frame', previewColors: ['#fef08a', '#f59e0b'] }
+  { id: 1, name: 'Warm Sunset', previewColors: ['#fb923c', '#facc15'] },
+  { id: 2, name: 'Ocean Calm', previewColors: ['#38bdf8', '#818cf8'] },
+  { id: 3, name: 'Northern Glow', previewColors: ['#10b981', '#2dd4bf'] },
+  { id: 4, name: 'Fireplace Glow', previewColors: ['#ea580c', '#fbbf24'] },
+  { id: 5, name: 'Aurora Flow', previewColors: ['#34d399', '#a855f7'] },
+  { id: 6, name: 'Moonlight', previewColors: ['#94a3b8', '#cbd5e1'] },
+  { id: 7, name: 'Soft Candle', previewColors: ['#fbbf24', '#fef3c7'] },
+  { id: 8, name: 'Dreamy Purple', previewColors: ['#a855f7', '#ec4899'] },
+  { id: 9, name: 'Forest Atmosphere', previewColors: ['#22c55e', '#14532d'] },
+  { id: 10, name: 'Evening Breeze', previewColors: ['#38bdf8', '#fdba74'] }
 ];
 
 export const GAME_ANIMATIONS: readonly SubEffectItem[] = [
@@ -137,12 +143,10 @@ export const AMBIENT_THEMES: readonly SubEffectItem[] = [
 ];
 
 export const MUSIC_REACTIVE_EFFECTS: readonly SubEffectItem[] = [
-  { id: 1, name: 'Beat Perimeter Pulse', previewColors: ['#06b6d4', '#3b82f6'] },
-  { id: 2, name: 'Symmetric VU Bars', previewColors: ['#22c55e', '#ef4444'] },
-  { id: 3, name: 'Bass Corner Shockwave', previewColors: ['#f97316', '#ec4899'] },
-  { id: 4, name: 'Spectrum Spark', previewColors: ['#a855f7', '#eab308'] },
-  { id: 5, name: 'Vocal Ripple', previewColors: ['#38bdf8', '#818cf8'] },
-  { id: 6, name: 'Strobe Drop', previewColors: ['#f8fafc', '#f43f5e'] }
+  { id: 1, name: 'VU Meter', previewColors: ['#06b6d4', '#3b82f6'] },
+  { id: 2, name: 'Sound Wave', previewColors: ['#22c55e', '#38bdf8'] },
+  { id: 3, name: 'Approximate Beat Pulse', previewColors: ['#f97316', '#ec4899'] },
+  { id: 4, name: 'Ambient Audio', previewColors: ['#a855f7', '#eab308'] }
 ];
 
 export function getSubEffectsForMode(mode: LightingModeId): readonly SubEffectItem[] {

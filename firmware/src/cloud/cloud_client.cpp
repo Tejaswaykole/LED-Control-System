@@ -123,6 +123,49 @@ bool CloudClient::isDuplicateCommand(const char* commandId) {
   return false;
 }
 
+bool CloudClient::applyRemoteCommand(const char* commandId,
+                                     const char* commandType,
+                                     int32_t intValue,
+                                     bool boolValue,
+                                     uint32_t nowMs,
+                                     state::DeviceStateManager& stateMgr,
+                                     led_engine::LightingEngine& engine,
+                                     led_driver::BrightnessManager& brightness) {
+  if (!commandType || isDuplicateCommand(commandId)) {
+    return false;
+  }
+  if (std::strcmp(commandType, "set_power") == 0) {
+    engine.setPower(boolValue, nowMs);
+    stateMgr.setPower(boolValue, state::InputSource::System, nowMs);
+    return true;
+  }
+  if (std::strcmp(commandType, "set_brightness") == 0 && intValue >= 0 && intValue <= 255) {
+    const uint8_t b = static_cast<uint8_t>(intValue);
+    brightness.setTarget(b);
+    stateMgr.setBrightness(b, state::InputSource::System, nowMs);
+    return true;
+  }
+  if (std::strcmp(commandType, "set_mode") == 0 && intValue >= 1 && intValue <= 6) {
+    const uint8_t m = static_cast<uint8_t>(intValue);
+    engine.selectMode(static_cast<led_engine::PrimaryMode>(m), nowMs);
+    stateMgr.setMode(m, state::InputSource::System, nowMs);
+    return true;
+  }
+  if ((std::strcmp(commandType, "set_effect") == 0 || std::strcmp(commandType, "set_theme") == 0) &&
+      intValue >= 1 && intValue <= 30) {
+    const uint8_t id = static_cast<uint8_t>(intValue);
+    if (std::strcmp(commandType, "set_theme") == 0) {
+      engine.selectMode(led_engine::PrimaryMode::AMBIENT_THEMES, nowMs);
+      stateMgr.setMode(5, state::InputSource::System, nowMs);
+    }
+    if (stateMgr.setSubEffect(id, state::InputSource::System, nowMs)) {
+      engine.selectSubEffect(id, nowMs);
+      return true;
+    }
+  }
+  return false;
+}
+
 void CloudClient::tick(uint32_t nowMs,
                        state::DeviceStateManager& stateMgr,
                        led_engine::LightingEngine& engine,

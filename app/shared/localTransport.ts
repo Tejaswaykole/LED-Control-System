@@ -207,13 +207,14 @@ export class LocalTransport implements TransportAdapter {
         source
       );
     }
-    if (patch.speed !== undefined || patch.color !== undefined) {
+    if (patch.speed !== undefined || patch.color !== undefined || patch.calibration !== undefined) {
       latestRaw = await this.requestJson(
         'POST',
         '/api/v1/settings',
         {
           ...(patch.speed !== undefined ? { speed: patch.speed } : {}),
-          ...(patch.color !== undefined ? { color: patch.color } : {})
+          ...(patch.color !== undefined ? { color: patch.color } : {}),
+          ...(patch.calibration !== undefined ? { calibration: patch.calibration } : {})
         },
         source
       );

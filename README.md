@@ -54,13 +54,13 @@ A local-first, dual-transport (Local LAN + ESP32 AP Fallback + Secure Cloud Anyw
 
 | Phase | Name | Status |
 | :---: | :--- | :--- |
-| **1** | Project Foundation & Architecture | **Complete (Audit Aligned)** |
-| **2** | UI/UX Design & Application Development | Pending |
-| **3** | ESP32 Firmware & Hardware Integration | Pending |
-| **4** | Lighting Engine & Six Lighting Modes | Pending |
-| **5** | Local Network Communication | Pending |
-| **6** | Cloud Backend & Anywhere Access | Pending |
-| **7** | Integration, Testing & Optimization | Pending |
+| **1** | Project Foundation & Architecture | **Complete** |
+| **2** | UI/UX Design & Application Development | **Complete** |
+| **3** | ESP32 Firmware & Hardware Integration | **Complete (Software/HAL; Physical Pending)** |
+| **4** | Lighting Engine & Six Lighting Modes | **Complete (Software; Physical Pending)** |
+| **5** | Local Network Communication | **Complete (Software; Physical Pending)** |
+| **6** | Cloud Backend & Anywhere Access | **Complete (Gateway/Client; Live Deploy Pending)** |
+| **7** | Integration, Testing & Optimization | **Complete (Automated Verified; Physical Pending)** |
 | **8** | Final Release & Documentation | Pending |
 
 See [docs/ROADMAP.md](docs/ROADMAP.md) for detailed deliverables and measurable Phase 1 exit criteria.

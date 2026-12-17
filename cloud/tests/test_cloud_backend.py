@@ -183,3 +183,39 @@ def test_supabase_rls_migration_exists_and_has_policies():
     assert "ENABLE ROW LEVEL SECURITY" in sql
     assert "device_credentials_deny_all" in sql
     assert "enforce_single_owner" in sql
+
+
+def test_duplicate_command_idempotency_and_invalid_payload():
+    app = create_app(CloudSettings(jwt_secret="test-secret-key-32-chars-minimum"))
+    client = TestClient(app)
+    token = _register_and_login(client)
+    hdr = {"Authorization": f"Bearer {token}"}
+
+    p = client.post("/api/cloud/v1/pairing/start", json={"device_id": "esp32-led-92px"}, headers=hdr).json()
+    conf = client.post(
+        "/api/cloud/v1/pairing/confirm",
+        json={"device_id": "esp32-led-92px", "pairing_code": p["pairing_code"]},
+        headers=hdr,
+    ).json()
+    dev_hdr = {"X-Device-Token": conf["device_token"]}
+
+    client.post(
+        "/api/cloud/v1/devices/esp32-led-92px/reported",
+        json={"reported_state": {"power": True, "mode": 1}, "reported_revision": 1},
+        headers=dev_hdr,
+    )
+
+    # Duplicate command_id publishes only once
+    cmd_body = {"command_id": "cmd-dup-1", "command_type": "set_mode", "payload": {"mode": 3}}
+    r1 = client.post("/api/cloud/v1/devices/esp32-led-92px/commands", json=cmd_body, headers=hdr)
+    r2 = client.post("/api/cloud/v1/devices/esp32-led-92px/commands", json=cmd_body, headers=hdr)
+    assert r1.status_code == 200 and r2.status_code == 200
+    assert r1.json()["command_id"] == r2.json()["command_id"]
+
+    # Invalid mode 9 rejected with 400
+    bad = client.post(
+        "/api/cloud/v1/devices/esp32-led-92px/commands",
+        json={"command_id": "cmd-bad-1", "command_type": "set_mode", "payload": {"mode": 9}},
+        headers=hdr,
+    )
+    assert bad.status_code == 400

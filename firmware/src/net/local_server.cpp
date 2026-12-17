@@ -339,6 +339,26 @@ void LocalServer::begin(state::DeviceStateManager& stateMgr,
       g_engine->setPrimaryColor(col);
       g_state->setColor(col, src, now);
     }
+    if (doc["calibration"].is<JsonObject>()) {
+      auto cal = g_mapping->profile();
+      cal.startReferenceIndex = doc["calibration"]["startCorner"] | cal.startReferenceIndex;
+      cal.pixelOffset = doc["calibration"]["pixelOffset"] | cal.pixelOffset;
+      const char* dir = doc["calibration"]["direction"] | "cw";
+      cal.direction = (std::strcmp(dir, "ccw") == 0) ? led_mapping::Direction::CounterClockwise
+                                                     : led_mapping::Direction::Clockwise;
+      if (doc["calibration"]["edgeLengths"].is<JsonArray>()) {
+        JsonArray edges = doc["calibration"]["edgeLengths"].as<JsonArray>();
+        if (edges.size() == 4) {
+          for (uint8_t i = 0; i < 4; ++i) {
+            cal.edgeLengths[i] = edges[i] | cal.edgeLengths[i];
+          }
+          cal.edgesCalibrated = true;
+        }
+      }
+      if (g_mapping->applyCalibration(cal)) {
+        g_state->setCalibration(cal, src, now);
+      }
+    }
     sendStateResponse();
   });
 

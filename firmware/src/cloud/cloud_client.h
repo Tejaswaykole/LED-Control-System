@@ -35,6 +35,14 @@ class CloudClient {
 
   bool formatTopic(const char* channel, char* outBuf, size_t outSize) const;
   bool isDuplicateCommand(const char* commandId);
+  bool applyRemoteCommand(const char* commandId,
+                          const char* commandType,
+                          int32_t intValue,
+                          bool boolValue,
+                          uint32_t nowMs,
+                          state::DeviceStateManager& stateMgr,
+                          led_engine::LightingEngine& engine,
+                          led_driver::BrightnessManager& brightness);
 
  private:
   bool paired_;

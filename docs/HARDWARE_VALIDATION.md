@@ -65,3 +65,14 @@ Previously discussed estimates (`Top: 15`, `Right: 30`, `Bottom: 15`, `Left: 30`
 2. Confirm `LED_CHIPSET_STATUS`, `LED_VOLTAGE_STATUS`, and `KY037_VOLTAGE_VERIFIED` flags.
 3. Connect common `GND`, then data line (with series resistor/level shifter), then external LED PSU.
 4. Confirm startup state is **All LEDs OFF** (`BRIGHTNESS_STARTUP = 0`) before running low-brightness validation patterns.
+
+---
+
+## 8. Staged Manual Hardware Test Plan (Phase 7)
+1. **Stage 1 — Electrical Inspection:** Verify PSU voltage (`5V` vs `12V`), polarity, common ground, `3.3V->5V` level shifter (series resistor is **not** a level shifter), `330–470Ω` resistor, KY-037 `AO <= 3.3V`, and touch sensor polarity/voltage.
+2. **Stage 2 — Basic ESP32 Validation:** Flash firmware, confirm `115200` baud serial diagnostics, verify stable boot and sensor telemetry.
+3. **Stage 3 — LED Validation:** Start with limited pixels, verify color order and mapping, gradually validate all **92** pixels; monitor heat/flicker.
+4. **Stage 4 — Full Lighting Validation:** Test all 6 modes, smooth transitions, `155/255` default brightness, KY-037 music reactivity, and capacitive touch switching (`1->2->3->4->5->6->1`).
+5. **Stage 5 — Network Validation:** Test LAN mDNS/IP, SoftAP fallback (`LED-Control-Setup`), Mobile & Web simultaneous sync, Cloud MQTT-over-TLS, and offline operation with internet disconnected.
+6. **Stage 6 — Long-Duration Soak:** Monitor free heap, uptime, temperature, and Wi-Fi/MQTT reconnection stability.
+
