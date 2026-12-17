@@ -1,12 +1,13 @@
 # Cloud Backend (`cloud/`)
 
-> **Status:** Placeholder (Scheduled for **Phase 6: Cloud Backend & Anywhere Access**)
+> **Phase 6:** Cloud Gateway (FastAPI + WebSocket + MQTT over TLS Bridge) & Supabase PostgreSQL/RLS migrations.
 
-## Responsibility
-- Remote relay / broker and REST/WebSocket API for controlling LED devices outside the local network.
-- User authentication, device registration, and per-device authorization.
-- Persistent device state, user presets, and telemetry/health status.
-
-## Planned Structure
-- `src/` — API routes, auth middleware, device gateway, and state persistence.
-- `tests/` — Unit and API integration tests.
+## Modules
+- `supabase/migrations/0001_initial_schema.sql` — PostgreSQL tables, single-owner trigger, and Row Level Security policies.
+- `src/config.py` — Environment-separated settings (`cloud/.env.example`).
+- `src/auth.py` — Single-owner JWT auth, password hashing, and per-device credential hashing/revocation.
+- `src/pairing.py` — Short-lived, attempt-limited device pairing and claim flow.
+- `src/commands.py` — Idempotent command lifecycle (`CREATED -> ... -> ACKNOWLEDGED | EXPIRED | OFFLINE`).
+- `src/state_sync.py` — Desired-state vs. reported-state reconciliation and presence tracking.
+- `src/mqtt_bridge.py` — Topic-restricted MQTT over TLS bridge (`led-control/{deviceId}/...`).
+- `src/main.py` — FastAPI HTTPS/REST + WebSocket gateway.

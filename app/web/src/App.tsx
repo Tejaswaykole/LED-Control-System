@@ -20,7 +20,21 @@ const NAV_ITEMS: PillNavItem[] = [
 export function App() {
   const [activeTab, setActiveTab] = useState<TabKey>('#dashboard');
   const reducedMotion = useReducedMotion();
-  const { state, syncing, transportKind, updateState, simulateTouch } = useLedController();
+  const {
+    state,
+    syncing,
+    transportKind,
+    mode,
+    setMode,
+    deviceHost,
+    saveDeviceHost,
+    localToken,
+    setLocalToken,
+    connectionStatus,
+    error,
+    updateState,
+    simulateTouch
+  } = useLedController();
 
   return (
     <div className="app-shell">
@@ -38,12 +52,69 @@ export function App() {
             if (item.href) setActiveTab(item.href as TabKey);
           }}
         />
-        <div className="status-bar">
-          <span className="status-badge">Transport: {transportKind.toUpperCase()}</span>
+        <div className="status-bar" style={{ flexWrap: 'wrap' }}>
+          <select
+            aria-label="Transport mode"
+            value={mode}
+            onChange={(e) => setMode(e.target.value as 'mock' | 'local')}
+            style={{
+              padding: '4px 8px',
+              borderRadius: '8px',
+              background: 'var(--bg-surface)',
+              color: 'var(--text-primary)',
+              border: '1px solid var(--border-subtle)',
+              fontSize: '0.78rem'
+            }}
+          >
+            <option value="mock">Mock Device</option>
+            <option value="local">Local ESP32</option>
+          </select>
+
+          {mode === 'local' && (
+            <>
+              <input
+                aria-label="ESP32 host or IP"
+                type="text"
+                value={deviceHost}
+                onChange={(e) => saveDeviceHost(e.target.value)}
+                placeholder="led-control.local or IP"
+                style={{
+                  padding: '4px 8px',
+                  borderRadius: '8px',
+                  background: 'var(--bg-surface)',
+                  color: 'var(--text-primary)',
+                  border: '1px solid var(--border-subtle)',
+                  fontSize: '0.78rem',
+                  width: '150px'
+                }}
+              />
+              <input
+                aria-label="Local device token"
+                type="password"
+                value={localToken}
+                onChange={(e) => setLocalToken(e.target.value)}
+                placeholder="Token (optional)"
+                style={{
+                  padding: '4px 8px',
+                  borderRadius: '8px',
+                  background: 'var(--bg-surface)',
+                  color: 'var(--text-primary)',
+                  border: '1px solid var(--border-subtle)',
+                  fontSize: '0.78rem',
+                  width: '115px'
+                }}
+              />
+            </>
+          )}
+
+          <span className="status-badge">
+            {transportKind.toUpperCase()} · {connectionStatus.toUpperCase()}
+          </span>
           <LatticeLoader
-            status={syncing ? 'working' : 'done'}
+            status={error ? 'error' : syncing ? 'working' : 'done'}
             label="Syncing"
             doneLabel="Synced"
+            errorLabel="Offline"
             grid={3}
             cellSize={5}
             gap={2}
@@ -52,6 +123,16 @@ export function App() {
           />
         </div>
       </header>
+
+      {error && (
+        <div
+          role="alert"
+          className="surface-panel"
+          style={{ borderColor: 'var(--accent-rose)', color: 'var(--accent-rose)', fontSize: '0.85rem' }}
+        >
+          Local ESP32 connection notice ({deviceHost}): {error}
+        </div>
+      )}
 
       <main>
         {!state ? (

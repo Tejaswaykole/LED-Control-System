@@ -1,16 +1,22 @@
 # ESP32 Firmware (`firmware/`)
 
-> **Status:** Placeholder (Scheduled for **Phase 3: ESP32 Firmware & Hardware Integration** & **Phase 4: Lighting Engine & Six Lighting Modes**)
+> **Status:** **Phase 3 — ESP32 Firmware & Hardware Integration** (Foundation & HAL Implemented; Physical Hardware Verification Pending)
 
-## Responsibility
-- Hardware abstraction for the **ESP32**, **92-pixel square perimeter** LED strip, **KY-037** sound sensor, and **capacitive touch** mode-switching input.
-- LED chipset, operating voltage, color order, and GPIO pinout **must be verified on physical hardware in Phase 3** before driver selection or wiring.
-- Non-blocking lighting engine (Phase 4) supporting all 6 modes, 92-pixel perimeter calibration, KY-037 auto-cycling & manual effect selection, and capacitive touch state sync.
-- Local-first HTTP/WebSocket + mDNS + **SoftAP fallback** (Phase 5) and encrypted cloud client (Phase 6).
-- Strict secret separation (never hardcoding Wi-Fi, SoftAP, or cloud credentials in tracked files).
+## Target Controller & Hardware
+- **Controller:** ESP32 DevKit V1 (`ESP32-WROOM-32`) via PlatformIO + Arduino framework (`platformio.ini`)
+- **LED Installation:** 92-pixel square perimeter (reference start: LED 7 near middle of top edge)
+- **Sensors:** KY-037 microphone (analog ADC) + Capacitive touch sensor (mode switching)
+- **Safety Gate:** `LED_HARDWARE_VERIFIED = false` in `include/hardware_config.h` keeps physical output disarmed until [docs/HARDWARE_VALIDATION.md](../docs/HARDWARE_VALIDATION.md) is completed.
 
-## Planned Structure
-- `src/` — Firmware entry point and modular subsystems.
-- `include/` — Header files and verified hardware pin/board configuration templates.
-- `lib/` — Local or vendored hardware libraries.
-- `test/` — Embedded unit tests and native host tests.
+## Structure
+- `platformio.ini` — Target `esp32doit-devkit-v1` + `native` test environment
+- `include/hardware_config.h` — Centralized candidate pins, verification gates, and 92-pixel layout
+- `include/firmware_config.h` — Firmware version, brightness ceiling/default (`155/255`), sampling, and debounce settings
+- `src/main.cpp` — Arduino `setup()` / `loop()` entry point
+- `src/app/` — Non-blocking `FirmwareApp` orchestrator
+- `src/config/` — `PixelMapping` 92-pixel calibration system
+- `src/led/` — `SafeLedDriver` abstraction + `BrightnessManager`
+- `src/sensors/` — `Ky037Audio` non-blocking ADC baseline & amplitude processor
+- `src/input/` — `TouchSensor` debounced edge detector
+- `src/diagnostics/` — `SerialDiagnostics` structured telemetry logger
+- `test/test_native/` — Unity unit tests runnable without physical hardware

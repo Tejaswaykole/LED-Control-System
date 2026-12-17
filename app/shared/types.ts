@@ -62,6 +62,8 @@ export interface SubEffectItem {
   previewColors: [string, string];
 }
 
+export type ConnectionStatus = 'connecting' | 'connected' | 'disconnected' | 'offline';
+
 export interface TransportAdapter {
   readonly kind: 'mock' | 'local' | 'cloud';
   getState(): Promise<DeviceState>;
