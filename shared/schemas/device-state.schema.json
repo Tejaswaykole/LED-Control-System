@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Tejaswaykole/LED-Control-System/shared/schemas/device-state.schema.json",
+  "title": "LED Control System Device State",
+  "type": "object",
+  "required": [
+    "deviceId",
+    "power",
+    "brightness",
+    "mode",
+    "subEffectId",
+    "color",
+    "speed",
+    "musicReactive",
+    "calibration",
+    "lastInputSource",
+    "updatedAt"
+  ],
+  "properties": {
+    "deviceId": { "type": "string", "minLength": 1 },
+    "power": { "type": "boolean" },
+    "brightness": { "type": "integer", "minimum": 0, "maximum": 255 },
+    "mode": { "type": "integer", "minimum": 1, "maximum": 6 },
+    "subEffectId": { "type": "integer", "minimum": 1, "maximum": 30 },
+    "color": {
+      "type": "object",
+      "required": ["r", "g", "b"],
+      "properties": {
+        "r": { "type": "integer", "minimum": 0, "maximum": 255 },
+        "g": { "type": "integer", "minimum": 0, "maximum": 255 },
+        "b": { "type": "integer", "minimum": 0, "maximum": 255 }
+      }
+    },
+    "speed": { "type": "integer", "minimum": 0, "maximum": 255 },
+    "musicReactive": {
+      "type": "object",
+      "required": ["autoCycle", "cycleIntervalSec", "sensitivity"],
+      "properties": {
+        "autoCycle": { "type": "boolean" },
+        "cycleIntervalSec": { "type": "integer", "minimum": 5, "maximum": 300 },
+        "sensitivity": { "type": "integer", "minimum": 0, "maximum": 255 }
+      }
+    },
+    "calibration": {
+      "type": "object",
+      "required": ["totalPixels", "startCorner", "direction", "pixelOffset", "edgeLengths"],
+      "properties": {
+        "totalPixels": { "type": "integer", "const": 92 },
+        "startCorner": { "type": "integer", "minimum": 0, "maximum": 3 },
+        "direction": { "type": "string", "enum": ["cw", "ccw"] },
+        "pixelOffset": { "type": "integer", "minimum": 0, "maximum": 91 },
+        "edgeLengths": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 1, "maximum": 92 },
+          "minItems": 4,
+          "maxItems": 4
+        }
+      }
+    },
+    "lastInputSource": {
+      "type": "string",
+      "enum": ["mobile", "web", "touch", "system"]
+    },
+    "updatedAt": { "type": "string", "format": "date-time" }
+  }
+}
